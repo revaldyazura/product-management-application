@@ -1,16 +1,57 @@
-# project_management_application
+# 📱 Project Management Application
 
-A new Flutter project.
+A Flutter-based mobile app for managing users, products, and workflows efficiently.  
+Built with **Flutter**, **Dart**, and a **RESTful API backend** integration.
 
-## Getting Started
+---
 
-This project is a starting point for a Flutter application.
+## 🚀 Getting Started
 
-A few resources to get you started if this is your first Flutter project:
+### 1️⃣ Prerequisites
+Make sure you have installed:
+- [Flutter SDK](https://docs.flutter.dev/get-started/install) (≥ 3.0.0)
+- [Dart SDK](https://dart.dev/get-dart)
+- Android Studio / VS Code with Flutter extension
+- An emulator or physical Android/iOS device
 
-- [Lab: Write your first Flutter app](https://docs.flutter.dev/get-started/codelab)
-- [Cookbook: Useful Flutter samples](https://docs.flutter.dev/cookbook)
+Check your environment:
+```bash
+flutter doctor
+2️⃣ Installation
+Clone this repository:
 
-For help getting started with Flutter development, view the
-[online documentation](https://docs.flutter.dev/), which offers tutorials,
-samples, guidance on mobile development, and a full API reference.
+bash
+
+git clone https://github.com/yourusername/project_management_application.git
+Enter the directory:
+
+bash
+
+cd project_management_application
+Install dependencies:
+
+bash
+
+flutter pub get
+Run the app (default: debug mode):
+
+bash
+
+flutter run
+💡 Tip: You can specify a device using -d flag, e.g.
+flutter run -d chrome (Web) or flutter run -d emulator-5554 (Android emulator).
+
+🧰 Useful Commands
+Command	Description
+flutter pub get	Install dependencies
+flutter run	Run app in debug mode
+flutter build apk	Build Android release APK
+flutter build ios	Build iOS release
+flutter analyze	Analyze Dart code
+flutter test	Run unit tests
+
+🧾 License
+This project is licensed under the MIT License — see the LICENSE file for details.
+
+👨‍💻 Author
+Revaldy Azura
