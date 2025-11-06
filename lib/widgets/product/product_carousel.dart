@@ -16,7 +16,7 @@ class ProductCarousel extends StatelessWidget {
             height: 250,
             decoration: BoxDecoration(
               image: DecorationImage(
-                image: NetworkImage(imageUrl),
+                image: NetworkImage('http://10.0.2.2:8000${imageUrl}'),
                 fit: BoxFit.cover,
               ),
             ),

@@ -1,22 +1,47 @@
 import 'package:flutter/material.dart';
 
 class WidgetFilterBarV1 extends StatefulWidget {
-  const WidgetFilterBarV1({super.key});
+  const WidgetFilterBarV1({
+    super.key,
+    this.onChanged,
+    this.initialFilter = 'Status',
+    this.initialSortOrder = 'Asc',
+  });
+
+  /// Callback when either filter criteria or sort order changes.
+  ///
+  /// [filter] will be one of 'Nama' or 'Status'.
+  /// [order] will be 'Asc' or 'Desc'.
+  final void Function(String filter, String order)? onChanged;
+
+  /// Initial selected filter criteria.
+  final String initialFilter;
+
+  /// Initial sort order label.
+  final String initialSortOrder;
 
   @override
   State<WidgetFilterBarV1> createState() => _WidgetFilterBarV1State();
 }
 
 class _WidgetFilterBarV1State extends State<WidgetFilterBarV1> {
-  String selectedFilter = 'Status';
-  String sortOrder = 'Asc';
+  late String selectedFilter;
+  late String sortOrder;
 
   final List<String> filters = ['Nama', 'Status'];
+
+  @override
+  void initState() {
+    super.initState();
+    selectedFilter = widget.initialFilter;
+    sortOrder = widget.initialSortOrder;
+  }
 
   void toggleSortOrder() {
     setState(() {
       sortOrder = sortOrder == 'Asc' ? 'Desc' : 'Asc';
     });
+    widget.onChanged?.call(selectedFilter, sortOrder);
   }
 
   @override
@@ -52,9 +77,11 @@ class _WidgetFilterBarV1State extends State<WidgetFilterBarV1> {
                     fontWeight: FontWeight.w500,
                   ),
                   onChanged: (String? newValue) {
+                    if (newValue == null) return;
                     setState(() {
-                      selectedFilter = newValue!;
+                      selectedFilter = newValue;
                     });
+                    widget.onChanged?.call(selectedFilter, sortOrder);
                   },
                   items: filters.map<DropdownMenuItem<String>>((String value) {
                     return DropdownMenuItem<String>(

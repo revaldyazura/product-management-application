@@ -52,8 +52,8 @@ class _ProductRecommendationState extends State<ProductRecommendation> {
 
           GridView.builder(
             padding: const EdgeInsets.all(16),
-            // fall back to a few dummy products if none provided
-            itemCount: products.isNotEmpty ? products.length : 4,
+            // show up to 6 products; fall back to 6 dummy products if none provided
+            itemCount: products.isNotEmpty ? (products.length >= 6 ? 6 : products.length) : 6,
             shrinkWrap: true,
             physics: const NeverScrollableScrollPhysics(),
             gridDelegate: const SliverGridDelegateWithFixedCrossAxisCount(

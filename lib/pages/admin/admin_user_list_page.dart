@@ -21,6 +21,10 @@ class _AdminUserListPageState extends State<AdminUserListPage> {
   final TextEditingController _searchController = TextEditingController();
   final FocusNode _searchFocus = FocusNode();
 
+  // Client-side sorting state (driven by filter bar)
+  String _sortBy = 'Status'; // 'Nama' | 'Status'
+  String _sortOrder = 'Asc'; // 'Asc' | 'Desc'
+
   @override
   void initState() {
     super.initState();
@@ -42,8 +46,11 @@ class _AdminUserListPageState extends State<AdminUserListPage> {
         size: 10,
         name: name,
       );
+      // Apply client-side sorting based on current criteria before setting state
+      final sorted = [...result];
+      _sortListInPlace(sorted);
       setState(() {
-        users = result;
+        users = sorted;
       });
     } catch (e) {
       print('Error fetching users: $e');
@@ -74,6 +81,25 @@ class _AdminUserListPageState extends State<AdminUserListPage> {
   Future<void> _performSearch(String query) async {
     // call API and update users list
     await _loadUsers(name: query.trim());
+  }
+
+  int _compareBy(String a, String b) {
+    final aa = a.toLowerCase();
+    final bb = b.toLowerCase();
+    final cmp = aa.compareTo(bb);
+    return _sortOrder == 'Asc' ? cmp : -cmp;
+  }
+
+  void _sortListInPlace(List<UserModel> list) {
+    list.sort((u1, u2) {
+      switch (_sortBy) {
+        case 'Nama':
+          return _compareBy(u1.name, u2.name);
+        case 'Status':
+        default:
+          return _compareBy(u1.status, u2.status);
+      }
+    });
   }
 
   @override
@@ -137,7 +163,17 @@ class _AdminUserListPageState extends State<AdminUserListPage> {
       floatingActionButtonLocation: FloatingActionButtonLocation.endFloat,
       body: Column(
         children: [
-          const WidgetFilterBarV1(),
+          WidgetFilterBarV1(
+            initialFilter: _sortBy,
+            initialSortOrder: _sortOrder,
+            onChanged: (filter, order) {
+              setState(() {
+                _sortBy = filter;
+                _sortOrder = order;
+                _sortListInPlace(users);
+              });
+            },
+          ),
           Expanded(
             child: isLoading
                 ? const Center(child: CircularProgressIndicator())

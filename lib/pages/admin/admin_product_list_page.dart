@@ -233,6 +233,10 @@ class _AdminProductListPageState extends State<AdminProductListPage> {
                                   products.removeWhere((e) => e.id == p.id);
                                 });
                               },
+                              onUpdated: (updated) {
+                                // Requirement: reload page to show the latest data after edit/status change
+                                _loadProducts(reset: true);
+                              },
                             ),
                           );
                         }
@@ -276,10 +280,14 @@ class _AdminProductListPageState extends State<AdminProductListPage> {
       ),
       floatingActionButton: WidgetFloatingButton(
         onPressed: () async {
-          await Navigator.push(
+          final result = await Navigator.push(
             context,
             MaterialPageRoute(builder: (_) => const ProductAddPage()),
           );
+          if (result != null) {
+            // reload list to reflect new product
+            _loadProducts(reset: true);
+          }
         },
       ),
     );

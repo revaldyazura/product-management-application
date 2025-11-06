@@ -5,6 +5,10 @@ class CustomAppBar extends StatelessWidget implements PreferredSizeWidget {
   final String subtitle;
   final String imageUrl;
   final VoidCallback? onAvatarTap;
+  final TextEditingController? searchController;
+  final ValueChanged<String>? onSearchChanged;
+  final FocusNode? focusNode;
+  final LayerLink? layerLink;
 
   const CustomAppBar({
     super.key,
@@ -12,6 +16,10 @@ class CustomAppBar extends StatelessWidget implements PreferredSizeWidget {
     this.subtitle = 'Jelajah produk terkait dari kami',
     required this.imageUrl,
     this.onAvatarTap,
+    this.searchController,
+    this.onSearchChanged,
+    this.focusNode,
+    this.layerLink,
   });
 
   @override
@@ -91,8 +99,15 @@ class CustomAppBar extends StatelessWidget implements PreferredSizeWidget {
             ),
             const SizedBox(height: 12),
 
-            TextFormField(
-              decoration: InputDecoration(
+            // Wrap the search field with CompositedTransformTarget so pages can attach
+            // a floating overlay via an OverlayEntry + CompositedTransformFollower.
+            CompositedTransformTarget(
+              link: layerLink ?? LayerLink(),
+              child: TextFormField(
+                focusNode: focusNode,
+                controller: searchController,
+                onChanged: onSearchChanged,
+                decoration: InputDecoration(
                 hintText: 'Cari produk',
                 hintStyle: const TextStyle(
                   color: Color(0xFF5B5C63), // Font-Secondary
@@ -124,6 +139,7 @@ class CustomAppBar extends StatelessWidget implements PreferredSizeWidget {
                     color: Theme.of(context).primaryColor,
                     width: 1,
                   ),
+                ),
                 ),
               ),
             ),

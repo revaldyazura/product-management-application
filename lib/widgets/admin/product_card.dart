@@ -9,8 +9,9 @@ import 'package:product_management_application/widgets/admin/change_status_modal
 class ProductCard extends StatelessWidget {
   final ProductModel product;
   final VoidCallback? onDeleted;
+  final ValueChanged<ProductModel>? onUpdated;
 
-  const ProductCard({super.key, required this.product, this.onDeleted});
+  const ProductCard({super.key, required this.product, this.onDeleted, this.onUpdated});
 
   @override
   Widget build(BuildContext context) {
@@ -208,8 +209,8 @@ class ProductCard extends StatelessWidget {
                       label: 'Edit',
                       color: const Color(0xFF020C1F),
                       borderColor: const Color(0xFFE7EAEF),
-                      onTap: () {
-                        Navigator.of(context).pushNamed(
+                      onTap: () async {
+                        final result = await Navigator.of(context).pushNamed(
                           AppRoutes.productAdd,
                           arguments: {
                             'product_id': product.id,
@@ -224,6 +225,24 @@ class ProductCard extends StatelessWidget {
                             'image_url': product.image,
                           },
                         );
+
+                        if (result != null) {
+                          // Accept either a ProductModel or a Map payload from the edit page
+                          ProductModel? updated;
+                          if (result is ProductModel) {
+                            updated = result;
+                          } else if (result is Map) {
+                            try {
+                              updated = ProductModel.fromJson(Map<String, dynamic>.from(result));
+                            } catch (_) {}
+                          }
+                          if (updated != null) {
+                            onUpdated?.call(updated);
+                            if (context.mounted) {
+                              ScaffoldMessenger.of(context).showSnackBar(const SnackBar(content: Text('Produk berhasil diperbarui')));
+                            }
+                          }
+                        }
                       },
                       icon: PhosphorIconsRegular.pencilSimple,
                     ),
@@ -240,6 +259,7 @@ class ProductCard extends StatelessWidget {
 
                         if (result is ProductModel) {
                           ScaffoldMessenger.of(context).showSnackBar(const SnackBar(content: Text('Status produk berhasil diperbarui')));
+                          onUpdated?.call(result);
                         }
                       },
                       icon: PhosphorIconsRegular.arrowsClockwise,

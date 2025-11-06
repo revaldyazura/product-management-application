@@ -19,7 +19,7 @@ class ProductDetailPage extends StatelessWidget {
         backgroundColor: Colors.white,
         elevation: 0.5,
         title: Text(
-          product.name,
+          'Detail Produk',
           style: const TextStyle(
             color: Colors.black,
             fontFamily: "Inter",
@@ -35,6 +35,7 @@ class ProductDetailPage extends StatelessWidget {
       ),
       body: SingleChildScrollView(
         child: Column(
+          crossAxisAlignment: CrossAxisAlignment.start,
           children: [
             // Carousel produk (gambar utama)
             ProductCarousel(
@@ -55,17 +56,17 @@ class ProductDetailPage extends StatelessWidget {
             const ProductShipping(),
             const SizedBox(height: 8),
 
-            // ProductDescription(
-            //   description: product.deskripsi.isNotEmpty
-            //       ? product.deskripsi
-            //       : 'Tidak ada deskripsi produk.',
-            // ),
+            ProductDescription(
+              description: product.description.isNotEmpty
+                  ? product.description
+                  : 'Tidak ada deskripsi produk.',
+            ),
           ],
         ),
       ),
 
       bottomNavigationBar: ProductFooter(
-        price: 'Rp${product.price}',
+        price: 'Rp ${product.price}',
         discount: null,
       ),
     );

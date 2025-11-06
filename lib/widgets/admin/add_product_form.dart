@@ -67,7 +67,7 @@ class _AddProductFormState extends State<AddProductForm> {
       _lowStockController.text = (p['low_stock'] ?? '').toString();
       final status = (p['status'] ?? 'active').toString();
       _isActiveNotifier.value = status == 'active';
-      _initialNetworkImageUrl = (p['image_url'] ?? p['image'] ?? '').toString();
+      _initialNetworkImageUrl = _normalizeImageUrl((p['image_url'] ?? p['image'] ?? '').toString());
       // Validate form after prefilling so submit button state updates
       WidgetsBinding.instance.addPostFrameCallback((_) => _validateForm());
     }
@@ -77,6 +77,19 @@ class _AddProductFormState extends State<AddProductForm> {
     _priceController.addListener(_validateForm);
     _stockController.addListener(_validateForm);
     _lowStockController.addListener(_validateForm);
+  }
+
+  // Ensure the network image URL is absolute. The API often returns a path like "/uploads/..".
+  // We align with ProductCard which prefixes with http://10.0.2.2:8000 for preview.
+  String? _normalizeImageUrl(String? raw) {
+    if (raw == null) return null;
+    final val = raw.trim();
+    if (val.isEmpty) return null;
+    if (val.startsWith('http://') || val.startsWith('https://')) return val;
+    // Default base (same as used in ProductCard preview)
+    const base = 'http://10.0.2.2:8000';
+    if (val.startsWith('/')) return '$base$val';
+    return '$base/$val';
   }
 
   @override

@@ -1,10 +1,51 @@
 import 'package:flutter/material.dart';
 
-class ProductFooter extends StatelessWidget {
+class ProductFooter extends StatefulWidget {
   final String price;
   final String? discount;
 
-  const ProductFooter({super.key, required this.price, this.discount});
+  // Optional controls for the quantity stepper
+  final int initialQuantity;
+  final int minQuantity;
+  final int maxQuantity;
+  final ValueChanged<int>? onQuantityChanged;
+
+  const ProductFooter({
+    super.key,
+    required this.price,
+    this.discount,
+    this.initialQuantity = 1,
+    this.minQuantity = 1,
+    this.maxQuantity = 99,
+    this.onQuantityChanged,
+  });
+
+  @override
+  State<ProductFooter> createState() => _ProductFooterState();
+}
+
+class _ProductFooterState extends State<ProductFooter> {
+  late int _qty;
+
+  @override
+  void initState() {
+    super.initState();
+    _qty = widget.initialQuantity.clamp(widget.minQuantity, widget.maxQuantity);
+  }
+
+  void _decrement() {
+    setState(() {
+      _qty = (_qty - 1).clamp(widget.minQuantity, widget.maxQuantity);
+    });
+    widget.onQuantityChanged?.call(_qty);
+  }
+
+  void _increment() {
+    setState(() {
+      _qty = (_qty + 1).clamp(widget.minQuantity, widget.maxQuantity);
+    });
+    widget.onQuantityChanged?.call(_qty);
+  }
 
   @override
   Widget build(BuildContext context) {
@@ -31,36 +72,50 @@ class ProductFooter extends StatelessWidget {
               bottom: 8,
             ),
             child: Row(
-              mainAxisAlignment: MainAxisAlignment.spaceBetween,
               children: [
-                Text(
-                  price,
-                  style: const TextStyle(
-                    color: Color(0xFFFF7900),
-                    fontSize: 20,
-                    fontFamily: 'Inter',
-                    fontWeight: FontWeight.w600,
+                // Price and discount
+                Expanded(
+                  child: Row(
+                    children: [
+                      Text(
+                        widget.price,
+                        style: const TextStyle(
+                          color: Color(0xFFFF7900),
+                          fontSize: 20,
+                          fontFamily: 'Inter',
+                          fontWeight: FontWeight.w600,
+                        ),
+                      ),
+                      const SizedBox(width: 8),
+                      if (widget.discount != null)
+                        Container(
+                          padding: const EdgeInsets.symmetric(
+                            horizontal: 6,
+                            vertical: 2,
+                          ),
+                          decoration: BoxDecoration(
+                            color: const Color(0xFFFFF2E6),
+                            borderRadius: BorderRadius.circular(2),
+                          ),
+                          child: Text(
+                            '${widget.discount}%',
+                            style: const TextStyle(
+                              color: Color(0xFFFF7900),
+                              fontSize: 12,
+                              fontWeight: FontWeight.w500,
+                            ),
+                          ),
+                        ),
+                    ],
                   ),
                 ),
-                if (discount != null)
-                  Container(
-                    padding: const EdgeInsets.symmetric(
-                      horizontal: 6,
-                      vertical: 2,
-                    ),
-                    decoration: BoxDecoration(
-                      color: const Color(0xFFFFF2E6),
-                      borderRadius: BorderRadius.circular(2),
-                    ),
-                    child: Text(
-                      '$discount%',
-                      style: const TextStyle(
-                        color: Color(0xFFFF7900),
-                        fontSize: 12,
-                        fontWeight: FontWeight.w500,
-                      ),
-                    ),
-                  ),
+                const SizedBox(width: 8),
+                // Quantity stepper on the right
+                _QuantityStepper(
+                  value: _qty,
+                  onDecrement: _decrement,
+                  onIncrement: _increment,
+                ),
               ],
             ),
           ),
@@ -123,6 +178,79 @@ class ProductFooter extends StatelessWidget {
             ),
           ),
         ],
+      ),
+    );
+  }
+}
+
+class _QuantityStepper extends StatelessWidget {
+  final int value;
+  final VoidCallback onDecrement;
+  final VoidCallback onIncrement;
+
+  const _QuantityStepper({
+    required this.value,
+    required this.onDecrement,
+    required this.onIncrement,
+  });
+
+  @override
+  Widget build(BuildContext context) {
+    const borderColor = Color(0xFFE7EAEF);
+    return Container(
+      height: 32,
+      padding: const EdgeInsets.symmetric(horizontal: 6),
+      decoration: BoxDecoration(
+        border: Border.all(color: borderColor),
+        borderRadius: BorderRadius.circular(8),
+      ),
+      child: Row(
+        mainAxisSize: MainAxisSize.min,
+        children: [
+          _SquareIconButton(
+            icon: Icons.remove,
+            onPressed: onDecrement,
+          ),
+          const SizedBox(width: 6),
+          Text(
+            '$value',
+            style: const TextStyle(
+              fontSize: 14,
+              fontWeight: FontWeight.w500,
+              color: Color(0xFF020C1F),
+            ),
+          ),
+          const SizedBox(width: 6),
+          _SquareIconButton(
+            icon: Icons.add,
+            onPressed: onIncrement,
+          ),
+        ],
+      ),
+    );
+  }
+}
+
+class _SquareIconButton extends StatelessWidget {
+  final IconData icon;
+  final VoidCallback onPressed;
+
+  const _SquareIconButton({required this.icon, required this.onPressed});
+
+  @override
+  Widget build(BuildContext context) {
+    return SizedBox(
+      width: 28,
+      height: 28,
+      child: OutlinedButton(
+        style: OutlinedButton.styleFrom(
+          padding: EdgeInsets.zero,
+          side: const BorderSide(color: Color(0xFFE7EAEF)),
+          shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(6)),
+          foregroundColor: const Color(0xFF020C1F),
+        ),
+        onPressed: onPressed,
+        child: Icon(icon, size: 16),
       ),
     );
   }

@@ -15,6 +15,7 @@ class ProductController {
     int page = 1,
     int size = 10,
     String? name,
+    String? status,
   }) async {
     final queryParameters = <String, String>{
       'page': page.toString(),
@@ -22,6 +23,9 @@ class ProductController {
     };
     if (name != null && name.isNotEmpty) {
       queryParameters['name'] = name;
+    }
+    if (status != null && status.isNotEmpty) {
+      queryParameters['status'] = status;
     }
 
     final uri = Uri(
@@ -144,8 +148,11 @@ class ProductController {
       port: 8000,
       path: '/product/controller/api/v1/$productId',
     );
+    final token = await AuthController().getAccessToken();
+    final headers = <String, String>{'Accept': 'application/json'};
+    if (token != null && token.isNotEmpty) headers['Authorization'] = 'Bearer $token';
 
-    final response = await http.delete(uri);
+    final response = await http.delete(uri, headers: headers);
     if (response.statusCode == 200 || response.statusCode == 204) {
       return;
     }

@@ -66,7 +66,7 @@ class _ChangeStatusModalState extends State<ChangeStatusModal> {
               Row(
                 mainAxisAlignment: MainAxisAlignment.spaceBetween,
                 children: [
-                  const Text('Aktif', style: TextStyle(fontSize: 14, fontWeight: FontWeight.w500)),
+                  Text(_isActive ? 'Aktif' : 'Tidak Aktif', style: TextStyle(fontSize: 14, fontWeight: FontWeight.w500)),
                   Switch(
                     value: _isActive,
                     activeColor: const Color(0xFFFF7900),
