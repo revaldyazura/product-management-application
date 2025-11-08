@@ -46,9 +46,11 @@ class InputField extends StatelessWidget {
           obscureText: obscureText,
           maxLines: maxLines,
           validator: validator,
+          textAlignVertical: TextAlignVertical.center,
           decoration: InputDecoration(
             hintText: hint,
-            contentPadding: const EdgeInsets.symmetric(horizontal: 12, vertical: 14),
+            // Padding vertikal diseragamkan agar teks & ikon benar-benar center.
+            contentPadding: const EdgeInsets.symmetric(horizontal: 12, vertical: 12),
             border: OutlineInputBorder(
               borderRadius: BorderRadius.circular(10),
               borderSide: BorderSide(color: Colors.grey.shade300),
@@ -61,9 +63,12 @@ class InputField extends StatelessWidget {
               borderRadius: BorderRadius.circular(10),
               borderSide: BorderSide(color: Theme.of(context).primaryColor),
             ),
-            prefix: prefix,
-            suffix: suffix,
-            isDense: true,
+            // Gunakan prefixIcon & suffixIcon agar otomatis align center.
+            prefixIcon: prefix,
+            suffixIcon: suffix,
+            // Batasi area ikon supaya tidak memaksa tinggi field > standar.
+            prefixIconConstraints: const BoxConstraints(minHeight: 32, minWidth: 32),
+            suffixIconConstraints: const BoxConstraints(minHeight: 32, minWidth: 32),
           ),
         ),
       ],

@@ -130,6 +130,8 @@ class _AddUserFormState extends State<AddUserForm> {
         setState(() {
           _pickedImage = file;
         });
+        // Re-broadcast state to footer buttons (if any)
+        _controller.canSubmit.value = _canSubmit;
       }
     } catch (e) {
       print('Image pick error: $e');
@@ -284,6 +286,8 @@ class _AddUserFormState extends State<AddUserForm> {
                         setState(() {
                           _roles = temp.map((e) => e.toLowerCase()).toList();
                         });
+                        // Pastikan tombol footer ikut ter-update
+                        _controller.canSubmit.value = _canSubmit;
                         Navigator.of(context).pop();
                       },
                       child: const Text('Simpan'),
@@ -297,7 +301,12 @@ class _AddUserFormState extends State<AddUserForm> {
           );
         });
       },
-    );
+    ).whenComplete(() {
+      // Saat sheet ditutup lewat Simpan/Batal/tap luar, rebroadcast canSubmit
+      if (mounted) {
+        _controller.canSubmit.value = _canSubmit;
+      }
+    });
   }
 
   @override
@@ -392,6 +401,10 @@ class _AddUserFormState extends State<AddUserForm> {
                   return null;
                 },
                 suffix: IconButton(
+                  padding: EdgeInsets.zero,
+                  constraints: const BoxConstraints(minHeight: 32, minWidth: 32),
+                  splashRadius: 18,
+                  iconSize: 20,
                   icon: Icon(
                     _obscure
                         ? Icons.visibility_off_outlined
@@ -484,7 +497,11 @@ class _AddUserFormState extends State<AddUserForm> {
                   ),
                   Switch(
                     value: isActive,
-                    onChanged: (v) => setState(() => isActive = v),
+                    onChanged: (v) {
+                      setState(() => isActive = v);
+                      // Tidak memengaruhi validasi, tapi tetap broadcast untuk konsistensi
+                      _controller.canSubmit.value = _canSubmit;
+                    },
                     activeThumbColor: const Color(0xFFFF7A00),
                     inactiveThumbColor: const Color(0xFFB0B0B0),
                   ),

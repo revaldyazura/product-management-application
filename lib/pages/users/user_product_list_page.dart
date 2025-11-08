@@ -3,6 +3,7 @@ import 'dart:async';
 import 'package:phosphor_flutter/phosphor_flutter.dart';
 import 'package:product_management_application/controllers/product_controller.dart';
 import 'package:product_management_application/models/product_model.dart';
+import 'package:product_management_application/models/user_model.dart';
 import 'package:product_management_application/routes/app_routes.dart';
 import 'package:product_management_application/widgets/filter/widget_filter_bar_v2.dart';
 import 'package:product_management_application/widgets/widget_app_bar.dart';
@@ -10,7 +11,8 @@ import 'package:product_management_application/pages/users/user_product_detail_p
 import 'package:product_management_application/widgets/users/product_card.dart' as user_card;
 
 class ProductListPage extends StatefulWidget {
-  const ProductListPage({super.key});
+  const ProductListPage({super.key, this.users = const []});
+  final List<UserModel> users;
 
   @override
   State<ProductListPage> createState() => _ProductListPageState();
@@ -180,6 +182,8 @@ class _ProductListPageState extends State<ProductListPage> {
 
   @override
   Widget build(BuildContext context) {
+    final roles = widget.users.isNotEmpty ? widget.users[0].roles : <String>[];
+
     return Scaffold(
       backgroundColor: const Color(0xFFFFFFFF),
       body: SafeArea(
@@ -189,6 +193,7 @@ class _ProductListPageState extends State<ProductListPage> {
               hintText: 'Cari produk...',
               onChanged: _onSearchChanged,
               menuItems: [
+                if (roles.contains('admin'))
                 AppBarMenuItem(
                   icon: PhosphorIconsBold.storefront,
                   text: 'Management Produk',

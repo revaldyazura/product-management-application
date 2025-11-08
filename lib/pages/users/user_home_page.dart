@@ -99,7 +99,7 @@ class _UsersHomePageState extends State<UsersHomePage> {
                   child: Center(child: CircularProgressIndicator()),
                 )
               else
-                ProductRecommendation(products: _products),
+                ProductRecommendation(products: _products, users: _user != null ? [_user!] : []),
             ],
           ),
         ),

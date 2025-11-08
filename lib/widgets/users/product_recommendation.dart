@@ -1,12 +1,14 @@
 import 'package:flutter/material.dart';
 import 'package:product_management_application/models/product_model.dart';
+import 'package:product_management_application/models/user_model.dart';
 import 'package:product_management_application/pages/users/user_product_list_page.dart';
 import 'package:product_management_application/widgets/users/product_card.dart';
 
 class ProductRecommendation extends StatefulWidget {
   final List<ProductModel> products;
+  final List<UserModel> users;
 
-  ProductRecommendation({super.key, this.products = const []});
+  ProductRecommendation({super.key, this.products = const [], this.users = const []});
 
   @override
   State<ProductRecommendation> createState() => _ProductRecommendationState();
@@ -100,7 +102,7 @@ class _ProductRecommendationState extends State<ProductRecommendation> {
               onPressed: () {
                 Navigator.push(
                   context,
-                  MaterialPageRoute(builder: (context) => ProductListPage()),
+                  MaterialPageRoute(builder: (context) => ProductListPage(users: widget.users)),
                 );
               },
               child: const Text(

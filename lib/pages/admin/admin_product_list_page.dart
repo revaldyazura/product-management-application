@@ -194,18 +194,18 @@ class _AdminProductListPageState extends State<AdminProductListPage> {
           CustomSearchAppBar(
             hintText: 'Cari produk...',
             onChanged: _onSearchChanged,
-            menuItems: [
-              AppBarMenuItem(
-                icon: PhosphorIconsBold.usersThree,
-                text: 'Management User',
-                onTap: () => Navigator.pushNamed(context, AppRoutes.userList),
-              ),
-              // AppBarMenuItem(
-              //   icon: PhosphorIconsBold.signOut,
-              //   text: 'Logout',
-              //   onTap: () => print('Logout pressed'),
-              // ),
-            ],
+            // menuItems: [
+            //   AppBarMenuItem(
+            //     icon: PhosphorIconsBold.usersThree,
+            //     text: 'Management User',
+            //     onTap: () => Navigator.pushNamed(context, AppRoutes.userList),
+            //   ),
+            //   // AppBarMenuItem(
+            //   //   icon: PhosphorIconsBold.signOut,
+            //   //   text: 'Logout',
+            //   //   onTap: () => print('Logout pressed'),
+            //   // ),
+            // ],
           ),
           WidgetFilterBarV2(
             onFilterChange: _onFilterChange,
