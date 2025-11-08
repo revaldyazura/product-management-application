@@ -17,41 +17,39 @@ Make sure you have installed:
 Check your environment:
 ```bash
 flutter doctor
-2️⃣ Installation
+```
+## 2️⃣ Installation
 Clone this repository:
-
-bash
-
+```bash
 git clone https://github.com/yourusername/project_management_application.git
+```
 Enter the directory:
-
-bash
-
+```bash
 cd project_management_application
+```
 Install dependencies:
-
-bash
-
+```bash
 flutter pub get
+```
 Run the app (default: debug mode):
-
-bash
-
+```bash
 flutter run
+```
 💡 Tip: You can specify a device using -d flag, e.g.
 flutter run -d chrome (Web) or flutter run -d emulator-5554 (Android emulator).
 
-🧰 Useful Commands
-Command	Description
-flutter pub get	Install dependencies
-flutter run	Run app in debug mode
-flutter build apk	Build Android release APK
-flutter build ios	Build iOS release
-flutter analyze	Analyze Dart code
-flutter test	Run unit tests
+## 🧰 Useful Commands
+```bash
+flutter pub get	# Install dependencies
+flutter run	# Run app in debug mode
+flutter build apk	# Build Android release APK
+flutter build ios	# Build iOS release
+flutter analyze	# Analyze Dart code
+flutter test	# Run unit tests
+```
 
-🧾 License
+## 🧾 License
 This project is licensed under the MIT License — see the LICENSE file for details.
 
-👨‍💻 Author
+## 👨‍💻 Author
 Revaldy Azura
